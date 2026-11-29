@@ -115,9 +115,10 @@ def send(endpoint, archive, token, run_id, *, context=None, certificate_sha256=N
 
 def public_transport_fixture():
     stream = BytesIO()
+    entry = ZipInfo("C-B12-transporte-ficticio.txt")
+    entry.create_system = 0  # Preserve the already pinned ZIP bytes on Windows and Linux.
     with ZipFile(stream, "w") as archive:
-        archive.writestr(ZipInfo("C-B12-transporte-ficticio.txt"),
-                         b"C-B12 public HTTPS-OIDC smoke test. No bank, no formal accreditation.\n")
+        archive.writestr(entry, b"C-B12 public HTTPS-OIDC smoke test. No bank, no formal accreditation.\n")
     payload = stream.getvalue()
     require(sha(payload) == PREFLIGHT_SHA256, "MUESTRA_PUBLICA_DISCORDANTE")
     return payload

@@ -38,7 +38,7 @@ jobs:
           385eb25d39b46ff382ac2d1ab80ae18b9679e22ae62e0d964dc6bb0fe328dfae  pre-f00/c04/acreditacion_c_b12_candidata.py
           5ee65e376f5cd2d9646ba52a7764ea0598436b8ec105d40d290e2b8d2ce4fee8  pre-f00/c04/cotejar_atestacion_runner_r10.py
           c4663bf0b9a1af81181e8af12bb9fc8f9ed3bcf731e6b43fef4b1a9046fa093a  pre-f00/c04/cotejar_procedencia_acreditacion_c_b12.py
-          bc90e8aafad43b941505db4f6fc875de74bfd70c6339a12fd8ec03556cb1e676  pre-f00/c04/enviar_entrega_privada_c_b12.py
+          94ca66fb898ae381301ffd48b30bf7b63aaf5d0a12a203011387c706bbf48085  pre-f00/c04/enviar_entrega_privada_c_b12.py
           b12b2f8ce264cd18b9a562c4570365f333f57fdb89284c8b15d38a8d632d2013  pre-f00/c04/ensamblar_b12_candidato.py
           PINS
           [[ "$CERT_SHA256" =~ ^[a-f0-9]{64}$ && ${#CERT_B64} -le 22000 ]]
