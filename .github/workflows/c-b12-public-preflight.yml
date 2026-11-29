@@ -1,0 +1,102 @@
+# Candidato local para .github/workflows/c-b12-public-preflight.yml.
+name: C B12 public preflight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  preflight:
+    if: github.repository == 'aliomendez/execution-provenance-lab' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the execution commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check the public C fixture in a separate network namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate=7b4affa10768f3843ab7725e395be54640084abfe10d0d3437fb6731464d3830
+          sample=924161672e49c320d005a49a18ec7d6f35454143723b45bbf7d73686b0ab78b9
+          draft=341b9bb905f6989cc5447b26b91a6863020798f9389c2d9b3ec5533bc2536101
+          expected=59643121e666ad2569c91360643c5f6064a08c6469269104fa3b2c80286a8cb5
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          printf '%s  %s\n' "$candidate" c-b12-preflight/comprobar_c_determinista_b12.py \
+            "$sample" c-b12-preflight/ENTRADA-FICTICIA-20.json \
+            "$draft" c-b12-preflight/POLITICA-ENSAYO-PUBLICO-NO-EMITIDA.json | sha256sum -c
+          work=$(mktemp -d)
+          trap 'rm -f -- "$work/candidate.py" "$work/input.json" "$work/stdout.json" "$work/stderr.txt"; rmdir -- "$work"' EXIT
+          chmod 755 "$work"
+          install -m 444 c-b12-preflight/comprobar_c_determinista_b12.py "$work/candidate.py"
+          install -m 444 c-b12-preflight/ENTRADA-FICTICIA-20.json "$work/input.json"
+          isolated_status=0
+          sudo -n unshare --net --pid --fork --mount-proc \
+            /usr/bin/setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs \
+            /usr/bin/env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /bin/bash --noprofile --norc -euc '
+              check_network() {
+                local links routes
+                links=$(/usr/sbin/ip -o link show) || return 51
+                [[ "$links" =~ ^[0-9]+:\ lo:\ [^[:cntrl:]]+$ ]] || return 52
+                routes=$(/usr/sbin/ip -o -4 route show table all) || return 53
+                test -z "$routes" || return 54
+                routes=$(/usr/sbin/ip -o -6 route show table all) || return 55
+                test -z "$routes" || return 56
+              }
+              test "$(id -u)" != 0 || exit 41
+              check_network || exit "$?"
+              /usr/bin/python3 -I -B "$1" <"$2" || exit 43
+              check_network || exit "$(($? + 10))"
+            ' bash "$work/candidate.py" "$work/input.json" >"$work/stdout.json" 2>"$work/stderr.txt" || isolated_status=$?
+          if test "$isolated_status" != 0; then
+            echo "C_B12_PREFLIGHT_ISOLATED_FAILED (exit $isolated_status)" >&2
+            exit "$isolated_status"
+          fi
+          if test -s "$work/stderr.txt"; then
+            echo "C_B12_PREFLIGHT_STDERR_NOT_EMPTY" >&2
+            exit 45
+          fi
+          python3 -I - "$work/stdout.json" "$candidate" "$sample" "$draft" "$expected" <<'PY'
+          from base64 import b64encode
+          from hashlib import sha256
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          path, candidate, sample, draft, expected = sys.argv[1:]
+          raw = Path(path).read_bytes()
+          output = sha256(raw).hexdigest()
+          if output != expected:
+              raise SystemExit("C_B12_PREFLIGHT_FIRST_OUTPUT_MISMATCH")
+          receipt = {
+              "type": "C-B12-public-preflight", "candidate_sha256": candidate,
+              "input_sha256": sample, "public_test_draft_sha256": draft,
+              "stdout_base64": b64encode(raw).decode("ascii"), "stdout_sha256": output,
+              "exit_code": 0, "stderr_empty": True, "network_check": "loopback-only/no-route before and after",
+              "repo": os.environ["GITHUB_REPOSITORY"], "commit": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": 1, "runner": os.environ["RUNNER_ENVIRONMENT"],
+              "authorizes_campaign": False, "accredits_c": False,
+          }
+          Path("C-B12-preflight-receipt.json").write_text(json.dumps(receipt, sort_keys=True) + "\n", encoding="utf-8")
+          PY
+      - name: Attest exact receipt bytes
+        id: attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: C-B12-preflight-receipt.json
+          push-to-registry: false
+          create-storage-record: false
+      - name: Export public evidence
+        env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          printf 'RECEIPT_BASE64='
+          base64 -w0 C-B12-preflight-receipt.json
+          printf '\nBUNDLE_BASE64='
+          base64 -w0 "$BUNDLE"
+          printf '\n'

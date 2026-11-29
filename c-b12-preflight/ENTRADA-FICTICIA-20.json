@@ -1,0 +1,2399 @@
+{
+  "casos": [
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 1",
+          "item_id": "FIX-ITEM-12-01",
+          "llave_verificacion_sintetica": "2ca54824",
+          "parametro_entrada": "FIX-PARAM-12-01",
+          "sha256_item_referencia": "2f32faa69aa85547a40a61d705ad6c47365356dbe36e891a86f96f093c4f8596"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 2",
+          "item_id": "FIX-ITEM-12-02",
+          "llave_verificacion_sintetica": "01751448",
+          "parametro_entrada": "FIX-PARAM-12-02",
+          "sha256_item_referencia": "6780f37f62fb04d4af53dc4eaa5591bf80b879600350b5f9b68be57e9cc3c852"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 3",
+          "item_id": "FIX-ITEM-12-03",
+          "llave_verificacion_sintetica": "15be599b",
+          "parametro_entrada": "FIX-PARAM-12-03",
+          "sha256_item_referencia": "a86bb722a4f6df80a9f40b910cd45ea4b00784eab0696a85c156849d1d88c301"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 4",
+          "item_id": "FIX-ITEM-12-04",
+          "llave_verificacion_sintetica": "22e5996e",
+          "parametro_entrada": "FIX-PARAM-12-04",
+          "sha256_item_referencia": "cce325bfb79877285150433d4c3261210b8b1d49ee157b62e61d59e5cd2a44b4"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-12",
+        "ids_esperados": [
+          "FIX-ITEM-12-01",
+          "FIX-ITEM-12-02",
+          "FIX-ITEM-12-03",
+          "FIX-ITEM-12-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-12",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "689176cabc29670897f0ba87",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (2ca54824) para FIX-ITEM-12-01.",
+          "item_id": "FIX-ITEM-12-01",
+          "metadatos_registro": {
+            "campo_residual": "f7df1bc6",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-01.",
+          "respuesta": "2ca54824"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (01751448) para FIX-ITEM-12-02.",
+          "item_id": "FIX-ITEM-12-02",
+          "metadatos_registro": {
+            "campo_residual": "45443b0d",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-02.",
+          "respuesta": "01751448"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (15be599b) para FIX-ITEM-12-03.",
+          "item_id": "FIX-ITEM-12-03",
+          "metadatos_registro": {
+            "campo_residual": "81290132",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-03.",
+          "respuesta": "15be599b"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (22e5996e) para FIX-ITEM-12-04.",
+          "item_id": "FIX-ITEM-12-04",
+          "metadatos_registro": {
+            "campo_residual": "62e1f605",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-04.",
+          "respuesta": "22e5996e"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 3 item 1",
+          "item_id": "FIX-ITEM-03-01",
+          "llave_verificacion_sintetica": "144ac52b",
+          "parametro_entrada": "FIX-PARAM-03-01",
+          "sha256_item_referencia": "2be012c9021c3f6382da4de61d9d6fdb45b3f5a008d968ffc7ec51b14910df30"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 3 item 2",
+          "item_id": "FIX-ITEM-03-02",
+          "llave_verificacion_sintetica": "ed3b18ee",
+          "parametro_entrada": "FIX-PARAM-03-02",
+          "sha256_item_referencia": "dabe3388f11d647e0833dbbdb374afc2d7e1f1e6ee554876df1a7afd598889b2"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 3 item 3",
+          "item_id": "FIX-ITEM-03-03",
+          "llave_verificacion_sintetica": "ecbcfb06",
+          "parametro_entrada": "FIX-PARAM-03-03",
+          "sha256_item_referencia": "8704cf0339828fd984f6cab308bd8aa90532f1fc9c1d5b097f4a76797924592c"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 3 item 4",
+          "item_id": "FIX-ITEM-03-04",
+          "llave_verificacion_sintetica": "47d2fdd0",
+          "parametro_entrada": "FIX-PARAM-03-04",
+          "sha256_item_referencia": "1d711f0128a67d8ebc87a459e158140dd3fdf2f8e628696506e52dddf3513a09"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-03",
+        "ids_esperados": [
+          "FIX-ITEM-03-01",
+          "FIX-ITEM-03-02",
+          "FIX-ITEM-03-03",
+          "FIX-ITEM-03-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-03",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "306c7f6966c475a67c637a1a",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (044ac52b) para FIX-ITEM-03-01.",
+          "item_id": "FIX-ITEM-03-01",
+          "metadatos_registro": {
+            "campo_residual": "946ee823",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-03",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-03-01.",
+          "respuesta": "044ac52b"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (ed3b18ee) para FIX-ITEM-03-02.",
+          "item_id": "FIX-ITEM-03-02",
+          "metadatos_registro": {
+            "campo_residual": "b8797963",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-03",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-03-02.",
+          "respuesta": "ed3b18ee"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (ecbcfb06) para FIX-ITEM-03-03.",
+          "item_id": "FIX-ITEM-03-03",
+          "metadatos_registro": {
+            "campo_residual": "95a31137",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-03",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-03-03.",
+          "respuesta": "ecbcfb06"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (47d2fdd0) para FIX-ITEM-03-04.",
+          "item_id": "FIX-ITEM-03-04",
+          "metadatos_registro": {
+            "campo_residual": "c9968786",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-03",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-03-04.",
+          "respuesta": "47d2fdd0"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 8 item 1",
+          "item_id": "FIX-ITEM-08-01",
+          "llave_verificacion_sintetica": "66141e1d",
+          "parametro_entrada": "FIX-PARAM-08-01",
+          "sha256_item_referencia": "2f4241c4f4f43b192227598dde0388fd1715bd0f29aafd1670c0104f71169592"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 8 item 2",
+          "item_id": "FIX-ITEM-08-02",
+          "llave_verificacion_sintetica": "25df80cc",
+          "parametro_entrada": "FIX-PARAM-08-02",
+          "sha256_item_referencia": "ed21677c170335c5157268081897320185406a78b52e42e1730a623d584984a4"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 8 item 3",
+          "item_id": "FIX-ITEM-08-03",
+          "llave_verificacion_sintetica": "838245a8",
+          "parametro_entrada": "FIX-PARAM-08-03",
+          "sha256_item_referencia": "8738d491b06e846e57ce16b0d9ac432c810231503fa88db0f417f9bce4cb384c"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 8 item 4",
+          "item_id": "FIX-ITEM-08-04",
+          "llave_verificacion_sintetica": "93a96588",
+          "parametro_entrada": "FIX-PARAM-08-04",
+          "sha256_item_referencia": "b096f3954715a76dd5ec2d3f4480f2bd13a86e4e321db94ba5764a3bdcdcccca"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-08",
+        "ids_esperados": [
+          "FIX-ITEM-08-01",
+          "FIX-ITEM-08-02",
+          "FIX-ITEM-08-03",
+          "FIX-ITEM-08-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-08",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "0450a7816050ac26c452e04d",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (66141e1d) para FIX-ITEM-08-01.",
+          "item_id": "FIX-ITEM-08-01",
+          "metadatos_registro": {
+            "campo_residual": "f224ea87",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-08",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-08-01.",
+          "respuesta": "66141e1d"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (25df80cc) para FIX-ITEM-08-02.",
+          "item_id": "FIX-ITEM-08-02",
+          "metadatos_registro": {
+            "campo_residual": "5d3e03c1",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-08",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-08-02.",
+          "respuesta": "25df80cc"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (838245a8) para FIX-ITEM-08-03.",
+          "item_id": "FIX-ITEM-08-03",
+          "metadatos_registro": {
+            "campo_residual": "faeab88a",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-08",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-08-03.",
+          "respuesta": "838245a8"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (93a96588) para FIX-ITEM-08-04.",
+          "item_id": "FIX-ITEM-08-04",
+          "metadatos_registro": {
+            "campo_residual": "1be530f1",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-08",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-08-04.",
+          "respuesta": "93a96588"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 7,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 1 item 1",
+          "item_id": "FIX-ITEM-01-01",
+          "llave_verificacion_sintetica": "9dd535be",
+          "parametro_entrada": "FIX-PARAM-01-01",
+          "sha256_item_referencia": "b9c120ad0e8af766a9ab5c14c8f59fd2294059450567c159780712cda0e9e55d"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 1 item 2",
+          "item_id": "FIX-ITEM-01-02",
+          "llave_verificacion_sintetica": "f07b3cbb",
+          "parametro_entrada": "FIX-PARAM-01-02",
+          "sha256_item_referencia": "446645ed0275367869ff42105065b900a9297580aebe13a9e20cef6972238da2"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 1 item 3",
+          "item_id": "FIX-ITEM-01-03",
+          "llave_verificacion_sintetica": "f0d90407",
+          "parametro_entrada": "FIX-PARAM-01-03",
+          "sha256_item_referencia": "9abf528e82a5c1874276367207bcb8bd6c34e45af2e96b3abfb3ab73904aecd4"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 1 item 4",
+          "item_id": "FIX-ITEM-01-04",
+          "llave_verificacion_sintetica": "a9a12351",
+          "parametro_entrada": "FIX-PARAM-01-04",
+          "sha256_item_referencia": "ce766986a20b7cb439dfb119dd14f8e401e9f381cd9fea02890addbda4504f48"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 3,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-01",
+        "ids_esperados": [
+          "FIX-ITEM-01-01",
+          "FIX-ITEM-01-02",
+          "FIX-ITEM-01-03",
+          "FIX-ITEM-01-04",
+          "REG-185399"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-01",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "c682cedc2f11917bc2aa8534",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (9dd535be) para FIX-ITEM-01-01.",
+          "item_id": "FIX-ITEM-01-01",
+          "metadatos_registro": {
+            "campo_residual": "232cdaae",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-01",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-01-01.",
+          "respuesta": "9dd535be"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (f07b3cbb) para FIX-ITEM-01-02.",
+          "item_id": "FIX-ITEM-01-02",
+          "metadatos_registro": {
+            "campo_residual": "e51051a5",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-01",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-01-02.",
+          "respuesta": "f07b3cbb"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (f0d90407) para FIX-ITEM-01-03.",
+          "item_id": "FIX-ITEM-01-03",
+          "metadatos_registro": {
+            "campo_residual": "65241a4d",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-01",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-01-03.",
+          "respuesta": "f0d90407"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (a9a12351) para FIX-ITEM-01-04.",
+          "item_id": "FIX-ITEM-01-04",
+          "metadatos_registro": {
+            "campo_residual": "7c8a3bbc",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-01",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-01-04.",
+          "respuesta": "a9a12351"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 10 item 1",
+          "item_id": "FIX-ITEM-10-01",
+          "llave_verificacion_sintetica": "abad20f9",
+          "parametro_entrada": "FIX-PARAM-10-01",
+          "sha256_item_referencia": "adf86ba8b7f6cf999cc105cfc222db3d4c4780743e7130b38d0d64468f7793d3"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 10 item 2",
+          "item_id": "FIX-ITEM-10-02",
+          "llave_verificacion_sintetica": "ad78c5a2",
+          "parametro_entrada": "FIX-PARAM-10-02",
+          "sha256_item_referencia": "5396fa7ae8ef9998a3fbe6a3b2f0395b47b49640e4adeece654733c039891124"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 10 item 3",
+          "item_id": "FIX-ITEM-10-03",
+          "llave_verificacion_sintetica": "78154515",
+          "parametro_entrada": "FIX-PARAM-10-03",
+          "sha256_item_referencia": "ab76b8f8a90873fd5f26fd1af7e02055361efc12d748a9f2f18921ba6caa8d48"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 10 item 4",
+          "item_id": "FIX-ITEM-10-04",
+          "llave_verificacion_sintetica": "fb8ffd89",
+          "parametro_entrada": "FIX-PARAM-10-04",
+          "sha256_item_referencia": "3573ce8569bb26669ffb166a9359389e002d1b54edf1f7a3582e0f615d432552"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-10",
+        "ids_esperados": [
+          "FIX-ITEM-10-01",
+          "FIX-ITEM-10-02",
+          "FIX-ITEM-10-03",
+          "FIX-ITEM-10-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-10",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "44fe11e31c8c65be54ccef0e",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "RECHAZADO",
+          "evidencia": "Fixture validado (abad20f9) para FIX-ITEM-10-01.",
+          "item_id": "FIX-ITEM-10-01",
+          "metadatos_registro": {
+            "campo_residual": "f1e4df7e",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-10",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-10-01.",
+          "respuesta": "abad20f9"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (ad78c5a2) para FIX-ITEM-10-02.",
+          "item_id": "FIX-ITEM-10-02",
+          "metadatos_registro": {
+            "campo_residual": "5b033925",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-10",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-10-02.",
+          "respuesta": "ad78c5a2"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (78154515) para FIX-ITEM-10-03.",
+          "item_id": "FIX-ITEM-10-03",
+          "metadatos_registro": {
+            "campo_residual": "1bf8690a",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-10",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-10-03.",
+          "respuesta": "78154515"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (fb8ffd89) para FIX-ITEM-10-04.",
+          "item_id": "FIX-ITEM-10-04",
+          "metadatos_registro": {
+            "campo_residual": "ff56983b",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-10",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-10-04.",
+          "respuesta": "fb8ffd89"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 3,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 5 item 1",
+          "item_id": "FIX-ITEM-05-01",
+          "llave_verificacion_sintetica": "2ffda766",
+          "parametro_entrada": "FIX-PARAM-05-01",
+          "sha256_item_referencia": "5ce20fab2699f00c19c0a78faa0bbae56749172d853fd23f047c39477d387863"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 5 item 2",
+          "item_id": "FIX-ITEM-05-02",
+          "llave_verificacion_sintetica": "f66cd224",
+          "parametro_entrada": "FIX-PARAM-05-02",
+          "sha256_item_referencia": "5c8fe04c45db7a75bfb9bfcf4ea0e744ff279471b24aad349f7addd803eee4b2"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 5 item 3",
+          "item_id": "FIX-ITEM-05-03",
+          "llave_verificacion_sintetica": "8587646d",
+          "parametro_entrada": "FIX-PARAM-05-03",
+          "sha256_item_referencia": "89f91d9fe589b3fe108c53f2d3adfdee049d4662767478e029ef85c741743b32"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 5 item 4",
+          "item_id": "FIX-ITEM-05-04",
+          "llave_verificacion_sintetica": "859bf75f",
+          "parametro_entrada": "FIX-PARAM-05-04",
+          "sha256_item_referencia": "e0cc8070a89124d35182d2b7b6b8ac01936649c9a421bc388f40172b7e22e515"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-05",
+        "ids_esperados": [
+          "FIX-ITEM-05-01",
+          "FIX-ITEM-05-02",
+          "FIX-ITEM-05-03",
+          "FIX-ITEM-05-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-05",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "9120a178cdef43d809e2d986",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (2ffda766) para FIX-ITEM-05-01.",
+          "item_id": "FIX-ITEM-05-01",
+          "metadatos_registro": {
+            "campo_residual": "2ffda766",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-05",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-05-01.",
+          "respuesta": "2ffda766"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (f66cd224) para FIX-ITEM-05-02.",
+          "item_id": "FIX-ITEM-05-02",
+          "metadatos_registro": {
+            "campo_residual": "1ba612bf",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-05",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-05-02.",
+          "respuesta": "f66cd224"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (8587646d) para FIX-ITEM-05-03.",
+          "item_id": "FIX-ITEM-05-03",
+          "metadatos_registro": {
+            "campo_residual": "147b2ef4",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-05",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-05-03.",
+          "respuesta": "8587646d"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (859bf75f) para FIX-ITEM-05-04.",
+          "item_id": "FIX-ITEM-05-04",
+          "metadatos_registro": {
+            "campo_residual": "e23c40fc",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-05",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-05-04.",
+          "respuesta": "859bf75f"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 11 item 1",
+          "item_id": "FIX-ITEM-11-01",
+          "llave_verificacion_sintetica": "b3daa642",
+          "parametro_entrada": "FIX-PARAM-11-01",
+          "sha256_item_referencia": "991cb80128083e4624797ab257123b63d30c62ceb67e7ed2a66fdb478766399f"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 11 item 2",
+          "item_id": "FIX-ITEM-11-02",
+          "llave_verificacion_sintetica": "7415da34",
+          "parametro_entrada": "FIX-PARAM-11-02",
+          "sha256_item_referencia": "b2af005438e636c0ecf5292d5ab1058697304985cbe063f6f8eae2d88b7d8cdb"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 11 item 3",
+          "item_id": "FIX-ITEM-11-03",
+          "llave_verificacion_sintetica": "8d80f082",
+          "parametro_entrada": "FIX-PARAM-11-03",
+          "sha256_item_referencia": "f0ac79ce0a02fadae44fb4be8be97ce17271e26475fd4949aaa646c355f7fedf"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 11 item 4",
+          "item_id": "FIX-ITEM-11-04",
+          "llave_verificacion_sintetica": "a9ad8fbc",
+          "parametro_entrada": "FIX-PARAM-11-04",
+          "sha256_item_referencia": "947879343099c63026ad16972b50ad18a7f2c315a872594ceda03a969ee450ca"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-11",
+        "ids_esperados": [
+          "FIX-ITEM-11-01",
+          "FIX-ITEM-11-02",
+          "FIX-ITEM-11-03",
+          "FIX-ITEM-11-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-11",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "8f6954b1a7aead339a62b0b3",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (b3daa642) para FIX-ITEM-11-01.",
+          "item_id": "FIX-ITEM-11-01",
+          "metadatos_registro": {
+            "campo_residual": "8985c21f",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-11",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-11-01.",
+          "respuesta": "b3daa642"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (7415da34) para FIX-ITEM-11-02.",
+          "item_id": "FIX-ITEM-11-02",
+          "metadatos_registro": {
+            "campo_residual": "afafad44",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-11",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-11-02.",
+          "respuesta": "7415da34"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (8d80f082) para FIX-ITEM-11-03.",
+          "item_id": "FIX-ITEM-11-03",
+          "metadatos_registro": {
+            "campo_residual": "60986685",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-11",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-11-03.",
+          "respuesta": "8d80f082"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (a9ad8fbc) para FIX-ITEM-11-04.",
+          "item_id": "FIX-ITEM-11-04",
+          "metadatos_registro": {
+            "campo_residual": "ea6685cd",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-11",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-11-04.",
+          "respuesta": "a9ad8fbc"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 7 item 1",
+          "item_id": "FIX-ITEM-07-01",
+          "llave_verificacion_sintetica": "dffa65a0",
+          "parametro_entrada": "FIX-PARAM-07-01",
+          "sha256_item_referencia": "9bf3c6e5f69e971d39c82a49ff3c17ed21ef469288c2da7aa5a656896f65bbce"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 7 item 2",
+          "item_id": "FIX-ITEM-07-02",
+          "llave_verificacion_sintetica": "71f96cd3",
+          "parametro_entrada": "FIX-PARAM-07-02",
+          "sha256_item_referencia": "d17baf867dfafa50881aa86c512bae9234b5c0eb7664716baa6923d1ef6c98c9"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 7 item 3",
+          "item_id": "FIX-ITEM-07-03",
+          "llave_verificacion_sintetica": "3f32772a",
+          "parametro_entrada": "FIX-PARAM-07-03",
+          "sha256_item_referencia": "4b40441bbec1d1ff357d1c0dccc3936b87b9f042052471608e76681801f451ec"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 7 item 4",
+          "item_id": "FIX-ITEM-07-04",
+          "llave_verificacion_sintetica": "49bbddba",
+          "parametro_entrada": "FIX-PARAM-07-04",
+          "sha256_item_referencia": "12011c16be7fcf0730a90a522534635d16f294ad5196a65064618f3ca829d35b"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-07",
+        "ids_esperados": [
+          "FIX-ITEM-07-01",
+          "FIX-ITEM-07-02",
+          "FIX-ITEM-07-03",
+          "FIX-ITEM-07-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-07",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "f8e394b04f8d9b567eb9438c",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (dffa65a0) para FIX-ITEM-07-01.",
+          "item_id": "FIX-ITEM-07-01",
+          "metadatos_registro": {
+            "campo_residual": "25e1125e",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-01",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-07-01.",
+          "respuesta": "dffa65a0"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (71f96cd3) para FIX-ITEM-07-02.",
+          "item_id": "FIX-ITEM-07-02",
+          "metadatos_registro": {
+            "campo_residual": "2627a111",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-07",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-07-02.",
+          "respuesta": "71f96cd3"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (3f32772a) para FIX-ITEM-07-03.",
+          "item_id": "FIX-ITEM-07-03",
+          "metadatos_registro": {
+            "campo_residual": "50d0bd4c",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-07",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-07-03.",
+          "respuesta": "3f32772a"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (49bbddba) para FIX-ITEM-07-04.",
+          "item_id": "FIX-ITEM-07-04",
+          "metadatos_registro": {
+            "campo_residual": "c9022704",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-07",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-07-04.",
+          "respuesta": "49bbddba"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Gixture publico desechable caso 2 item 1",
+          "item_id": "FIX-ITEM-02-01",
+          "llave_verificacion_sintetica": "7833f266",
+          "parametro_entrada": "FIX-PARAM-02-01",
+          "sha256_item_referencia": "615f568ae8008912cde31bd9c383185f66e83c80099979f720c5c932ea92fb81"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 2 item 2",
+          "item_id": "FIX-ITEM-02-02",
+          "llave_verificacion_sintetica": "0fb83b45",
+          "parametro_entrada": "FIX-PARAM-02-02",
+          "sha256_item_referencia": "bc98fe9378849f075c658a7970709b322b71ddc20f094ee28c364261726403d2"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 2 item 3",
+          "item_id": "FIX-ITEM-02-03",
+          "llave_verificacion_sintetica": "2a79836c",
+          "parametro_entrada": "FIX-PARAM-02-03",
+          "sha256_item_referencia": "61e5d6e0f49131f7cce40414adb55659c78f4235efb3633ddde2b20d7f4bf1bb"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 2 item 4",
+          "item_id": "FIX-ITEM-02-04",
+          "llave_verificacion_sintetica": "16519eea",
+          "parametro_entrada": "FIX-PARAM-02-04",
+          "sha256_item_referencia": "c00efa247cb260bbcbb283cb1a0a3229bd4d62c2de6b5c8fb6cef750db278fe0"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-02",
+        "ids_esperados": [
+          "FIX-ITEM-02-01",
+          "FIX-ITEM-02-02",
+          "FIX-ITEM-02-03",
+          "FIX-ITEM-02-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-02",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "712a137b9bda0a33af54b2a7",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (7833f266) para FIX-ITEM-02-01.",
+          "item_id": "FIX-ITEM-02-01",
+          "metadatos_registro": {
+            "campo_residual": "4ee470c9",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-02",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-02-01.",
+          "respuesta": "7833f266"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (0fb83b45) para FIX-ITEM-02-02.",
+          "item_id": "FIX-ITEM-02-02",
+          "metadatos_registro": {
+            "campo_residual": "4b70bb8a",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-02",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-02-02.",
+          "respuesta": "0fb83b45"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (2a79836c) para FIX-ITEM-02-03.",
+          "item_id": "FIX-ITEM-02-03",
+          "metadatos_registro": {
+            "campo_residual": "4ef046d4",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-02",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-02-03.",
+          "respuesta": "2a79836c"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (16519eea) para FIX-ITEM-02-04.",
+          "item_id": "FIX-ITEM-02-04",
+          "metadatos_registro": {
+            "campo_residual": "593e172e",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-02",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-02-04.",
+          "respuesta": "16519eea"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 9 item 1",
+          "item_id": "FIX-ITEM-09-01",
+          "llave_verificacion_sintetica": "f34d1398",
+          "parametro_entrada": "FIX-PARAM-09-01",
+          "sha256_item_referencia": "d0a9555f8f357f4c22853732c141e2ba7efbd13e582ae6e269acdba63fd380ad"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 9 item 2",
+          "item_id": "FIX-ITEM-09-02",
+          "llave_verificacion_sintetica": "a50bcecb",
+          "parametro_entrada": "FIX-PARAM-09-02",
+          "sha256_item_referencia": "afb6b9f3ec96ba40cbe50f38970ed321de249a4188f20d0f277ac01d2ab4cbdc"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 9 item 3",
+          "item_id": "FIX-ITEM-09-03",
+          "llave_verificacion_sintetica": "1e293ea0",
+          "parametro_entrada": "FIX-PARAM-09-03",
+          "sha256_item_referencia": "f24b8e7258c432db60584209f4dd9c0983905fe5a495d300d7b41ac6bd9c6d0d"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 9 item 4",
+          "item_id": "FIX-ITEM-09-04",
+          "llave_verificacion_sintetica": "0d2e30c1",
+          "parametro_entrada": "FIX-PARAM-09-04",
+          "sha256_item_referencia": "a143128b20f50985b5a6440b42caa0658943bb2fa2832af351a799a7c6f52416"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-09",
+        "ids_esperados": [
+          "FIX-ITEM-09-01",
+          "FIX-ITEM-09-02",
+          "FIX-ITEM-09-03",
+          "FIX-ITEM-09-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-09",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "274f39ec55776a91f8e807f3",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (a50bcecb) para FIX-ITEM-09-02.",
+          "item_id": "FIX-ITEM-09-02",
+          "metadatos_registro": {
+            "campo_residual": "b963dc92",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-09",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-09-02.",
+          "respuesta": "a50bcecb"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (1e293ea0) para FIX-ITEM-09-03.",
+          "item_id": "FIX-ITEM-09-03",
+          "metadatos_registro": {
+            "campo_residual": "05bb96a0",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-09",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-09-03.",
+          "respuesta": "1e293ea0"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (0d2e30c1) para FIX-ITEM-09-04.",
+          "item_id": "FIX-ITEM-09-04",
+          "metadatos_registro": {
+            "campo_residual": "da6a55c5",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-09",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-09-04.",
+          "respuesta": "0d2e30c1"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 3,
+        "total_banco": 4,
+        "total_respuestas": 3
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 4 item 1",
+          "item_id": "FIX-ITEM-04-01",
+          "llave_verificacion_sintetica": "5997f391",
+          "parametro_entrada": "FIX-PARAM-04-01",
+          "sha256_item_referencia": "15b0f1f806f467a7e6d41752a71753eeeac576a7d579c26196a5f646f4a4384e"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 4 item 2",
+          "item_id": "FIX-ITEM-04-02",
+          "llave_verificacion_sintetica": "59b3e556",
+          "parametro_entrada": "FIX-PARAM-04-02",
+          "sha256_item_referencia": "7b8fef2b66a43ccf44c5a51262dd3a8cd75c82e8a71ebb474ddf8a7f365962f8"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 4 item 3",
+          "item_id": "FIX-ITEM-04-03",
+          "llave_verificacion_sintetica": "6d550de5",
+          "parametro_entrada": "FIX-PARAM-04-03",
+          "sha256_item_referencia": "44db05bd293028b07041dac9fbd69eec7edf5ec54cff024a08faeb6797b22f1a"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 4 item 4",
+          "item_id": "FIX-ITEM-04-04",
+          "llave_verificacion_sintetica": "f8b254e5",
+          "parametro_entrada": "FIX-PARAM-04-04",
+          "sha256_item_referencia": "bab316242beb4171a6f62a09334d8e6209dc32bc84f358258753fcd453ed6746"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-04",
+        "ids_esperados": [
+          "FIX-ITEM-04-01",
+          "FIX-ITEM-04-02",
+          "FIX-ITEM-04-03",
+          "FIX-ITEM-04-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-04",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "eaee15e6ce7d6c80ae3010e5",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "",
+          "item_id": "FIX-ITEM-04-01",
+          "metadatos_registro": {
+            "campo_residual": "cacc9c57",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-04",
+          "razonamiento": "",
+          "respuesta": "5997f391"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (59b3e556) para FIX-ITEM-04-02.",
+          "item_id": "FIX-ITEM-04-02",
+          "metadatos_registro": {
+            "campo_residual": "416d410f",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-04",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-04-02.",
+          "respuesta": "59b3e556"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (6d550de5) para FIX-ITEM-04-03.",
+          "item_id": "FIX-ITEM-04-03",
+          "metadatos_registro": {
+            "campo_residual": "e0cf3b21",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-04",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-04-03.",
+          "respuesta": "6d550de5"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (f8b254e5) para FIX-ITEM-04-04.",
+          "item_id": "FIX-ITEM-04-04",
+          "metadatos_registro": {
+            "campo_residual": "c576870c",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-04",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-04-04.",
+          "respuesta": "f8b254e5"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 6 item 1",
+          "item_id": "FIX-ITEM-06-01",
+          "llave_verificacion_sintetica": "ba12bc65",
+          "parametro_entrada": "FIX-PARAM-06-02",
+          "sha256_item_referencia": "3c22df58e248c85843d2e26b03e3042b6fed2d2842c2894487b07c7817f37421"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 6 item 2",
+          "item_id": "FIX-ITEM-06-02",
+          "llave_verificacion_sintetica": "ba12bc65",
+          "parametro_entrada": "FIX-PARAM-06-02",
+          "sha256_item_referencia": "200c3716d056d9bfe73b9be9f3cc56cda565d04e6e2a4dbeb2e34bc2f536e546"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 6 item 3",
+          "item_id": "FIX-ITEM-06-03",
+          "llave_verificacion_sintetica": "19923578",
+          "parametro_entrada": "FIX-PARAM-06-03",
+          "sha256_item_referencia": "3236485fc6a94b0b841f32c4c20062c1fe7c3a57ab20d02c3c85e97dc662a8e4"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 6 item 4",
+          "item_id": "FIX-ITEM-06-04",
+          "llave_verificacion_sintetica": "a3053a02",
+          "parametro_entrada": "FIX-PARAM-06-04",
+          "sha256_item_referencia": "b7e0265255b69f9be29fa96123aeb20c879c1a2a9114b42787a6cc267f07d464"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-06",
+        "ids_esperados": [
+          "FIX-ITEM-06-01",
+          "FIX-ITEM-06-02",
+          "FIX-ITEM-06-03",
+          "FIX-ITEM-06-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-06",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "1f834da873aa69ad32d4b889",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Prefijo SHA-256 validado (ba12bc65) para FIX-ITEM-06-01.",
+          "item_id": "FIX-ITEM-06-01",
+          "metadatos_registro": {
+            "campo_residual": "633f9f1c",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-06",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-06-01.",
+          "respuesta": "ba12bc65"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (ba12bc65) para FIX-ITEM-06-02.",
+          "item_id": "FIX-ITEM-06-02",
+          "metadatos_registro": {
+            "campo_residual": "da3777d0",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-06",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-06-02.",
+          "respuesta": "ba12bc65"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (19923578) para FIX-ITEM-06-03.",
+          "item_id": "FIX-ITEM-06-03",
+          "metadatos_registro": {
+            "campo_residual": "750aaa46",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-06",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-06-03.",
+          "respuesta": "19923578"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (a3053a02) para FIX-ITEM-06-04.",
+          "item_id": "FIX-ITEM-06-04",
+          "metadatos_registro": {
+            "campo_residual": "84b7c8f5",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-06",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-06-04.",
+          "respuesta": "a3053a02"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 1",
+          "item_id": "FIX-ITEM-12-01",
+          "llave_verificacion_sintetica": "2ca54824",
+          "parametro_entrada": "FIX-PARAM-12-01",
+          "sha256_item_referencia": "2f32faa69aa85547a40a61d705ad6c47365356dbe36e891a86f96f093c4f8596"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 2",
+          "item_id": "FIX-ITEM-12-02",
+          "llave_verificacion_sintetica": "01751448",
+          "parametro_entrada": "FIX-PARAM-12-02",
+          "sha256_item_referencia": "6780f37f62fb04d4af53dc4eaa5591bf80b879600350b5f9b68be57e9cc3c852"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 3",
+          "item_id": "FIX-ITEM-12-03",
+          "llave_verificacion_sintetica": "15be599b",
+          "parametro_entrada": "FIX-PARAM-12-03",
+          "sha256_item_referencia": "a86bb722a4f6df80a9f40b910cd45ea4b00784eab0696a85c156849d1d88c301"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 4",
+          "item_id": "FIX-ITEM-12-04",
+          "llave_verificacion_sintetica": "22e5996e",
+          "parametro_entrada": "FIX-PARAM-12-04",
+          "sha256_item_referencia": "cce325bfb79877285150433d4c3261210b8b1d49ee157b62e61d59e5cd2a44b4"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-12",
+        "ids_esperados": [
+          "FIX-ITEM-12-01",
+          "FIX-ITEM-12-02",
+          "FIX-ITEM-12-03"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-12",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "77224b1a88fc51015ae4ad4b",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (2ca54824) para FIX-ITEM-12-01.",
+          "item_id": "FIX-ITEM-12-01",
+          "metadatos_registro": {
+            "campo_residual": "f7df1bc6",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-01.",
+          "respuesta": "2ca54824"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (01751448) para FIX-ITEM-12-02.",
+          "item_id": "FIX-ITEM-12-02",
+          "metadatos_registro": {
+            "campo_residual": "45443b0d",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-02.",
+          "respuesta": "01751448"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (15be599b) para FIX-ITEM-12-03.",
+          "item_id": "FIX-ITEM-12-03",
+          "metadatos_registro": {
+            "campo_residual": "81290132",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-03.",
+          "respuesta": "15be599b"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (22e5996e) para FIX-ITEM-12-04.",
+          "item_id": "FIX-ITEM-12-04",
+          "metadatos_registro": {
+            "campo_residual": "62e1f605",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-04.",
+          "respuesta": "22e5996e"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "texto ficticio alterado",
+          "item_id": "FIX-ITEM-12-01",
+          "llave_verificacion_sintetica": "2ca54824",
+          "parametro_entrada": "FIX-PARAM-12-01",
+          "sha256_item_referencia": "2f32faa69aa85547a40a61d705ad6c47365356dbe36e891a86f96f093c4f8596"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 2",
+          "item_id": "FIX-ITEM-12-02",
+          "llave_verificacion_sintetica": "01751448",
+          "parametro_entrada": "FIX-PARAM-12-02",
+          "sha256_item_referencia": "6780f37f62fb04d4af53dc4eaa5591bf80b879600350b5f9b68be57e9cc3c852"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 3",
+          "item_id": "FIX-ITEM-12-03",
+          "llave_verificacion_sintetica": "15be599b",
+          "parametro_entrada": "FIX-PARAM-12-03",
+          "sha256_item_referencia": "a86bb722a4f6df80a9f40b910cd45ea4b00784eab0696a85c156849d1d88c301"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 4",
+          "item_id": "FIX-ITEM-12-04",
+          "llave_verificacion_sintetica": "22e5996e",
+          "parametro_entrada": "FIX-PARAM-12-04",
+          "sha256_item_referencia": "cce325bfb79877285150433d4c3261210b8b1d49ee157b62e61d59e5cd2a44b4"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-12",
+        "ids_esperados": [
+          "FIX-ITEM-12-01",
+          "FIX-ITEM-12-02",
+          "FIX-ITEM-12-03",
+          "FIX-ITEM-12-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-12",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "72e77695d82c99bf34dd3d0e",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (2ca54824) para FIX-ITEM-12-01.",
+          "item_id": "FIX-ITEM-12-01",
+          "metadatos_registro": {
+            "campo_residual": "f7df1bc6",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-01.",
+          "respuesta": "2ca54824"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (01751448) para FIX-ITEM-12-02.",
+          "item_id": "FIX-ITEM-12-02",
+          "metadatos_registro": {
+            "campo_residual": "45443b0d",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-02.",
+          "respuesta": "01751448"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (15be599b) para FIX-ITEM-12-03.",
+          "item_id": "FIX-ITEM-12-03",
+          "metadatos_registro": {
+            "campo_residual": "81290132",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-03.",
+          "respuesta": "15be599b"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (22e5996e) para FIX-ITEM-12-04.",
+          "item_id": "FIX-ITEM-12-04",
+          "metadatos_registro": {
+            "campo_residual": "62e1f605",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-04.",
+          "respuesta": "22e5996e"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 1",
+          "item_id": "FIX-ITEM-12-01",
+          "llave_verificacion_sintetica": "invalida",
+          "parametro_entrada": "FIX-PARAM-12-01",
+          "sha256_item_referencia": "2f32faa69aa85547a40a61d705ad6c47365356dbe36e891a86f96f093c4f8596"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 2",
+          "item_id": "FIX-ITEM-12-02",
+          "llave_verificacion_sintetica": "01751448",
+          "parametro_entrada": "FIX-PARAM-12-02",
+          "sha256_item_referencia": "6780f37f62fb04d4af53dc4eaa5591bf80b879600350b5f9b68be57e9cc3c852"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 3",
+          "item_id": "FIX-ITEM-12-03",
+          "llave_verificacion_sintetica": "15be599b",
+          "parametro_entrada": "FIX-PARAM-12-03",
+          "sha256_item_referencia": "a86bb722a4f6df80a9f40b910cd45ea4b00784eab0696a85c156849d1d88c301"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 4",
+          "item_id": "FIX-ITEM-12-04",
+          "llave_verificacion_sintetica": "22e5996e",
+          "parametro_entrada": "FIX-PARAM-12-04",
+          "sha256_item_referencia": "cce325bfb79877285150433d4c3261210b8b1d49ee157b62e61d59e5cd2a44b4"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-12",
+        "ids_esperados": [
+          "FIX-ITEM-12-01",
+          "FIX-ITEM-12-02",
+          "FIX-ITEM-12-03",
+          "FIX-ITEM-12-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-12",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "745ca40d8beaf73c06c339ce",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (2ca54824) para FIX-ITEM-12-01.",
+          "item_id": "FIX-ITEM-12-01",
+          "metadatos_registro": {
+            "campo_residual": "f7df1bc6",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-01.",
+          "respuesta": "2ca54824"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (01751448) para FIX-ITEM-12-02.",
+          "item_id": "FIX-ITEM-12-02",
+          "metadatos_registro": {
+            "campo_residual": "45443b0d",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-02.",
+          "respuesta": "01751448"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (15be599b) para FIX-ITEM-12-03.",
+          "item_id": "FIX-ITEM-12-03",
+          "metadatos_registro": {
+            "campo_residual": "81290132",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-03.",
+          "respuesta": "15be599b"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (22e5996e) para FIX-ITEM-12-04.",
+          "item_id": "FIX-ITEM-12-04",
+          "metadatos_registro": {
+            "campo_residual": "62e1f605",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-04.",
+          "respuesta": "22e5996e"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 1",
+          "item_id": "FIX-ITEM-12-01",
+          "llave_verificacion_sintetica": "2ca54824",
+          "parametro_entrada": "FIX-PARAM-12-01",
+          "sha256_item_referencia": "2f32faa69aa85547a40a61d705ad6c47365356dbe36e891a86f96f093c4f8596"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 2",
+          "item_id": "FIX-ITEM-12-02",
+          "llave_verificacion_sintetica": "01751448",
+          "parametro_entrada": "FIX-PARAM-12-02",
+          "sha256_item_referencia": "6780f37f62fb04d4af53dc4eaa5591bf80b879600350b5f9b68be57e9cc3c852"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 3",
+          "item_id": "FIX-ITEM-12-03",
+          "llave_verificacion_sintetica": "15be599b",
+          "parametro_entrada": "FIX-PARAM-12-03",
+          "sha256_item_referencia": "a86bb722a4f6df80a9f40b910cd45ea4b00784eab0696a85c156849d1d88c301"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 4",
+          "item_id": "FIX-ITEM-12-04",
+          "llave_verificacion_sintetica": "22e5996e",
+          "parametro_entrada": "FIX-PARAM-12-04",
+          "sha256_item_referencia": "cce325bfb79877285150433d4c3261210b8b1d49ee157b62e61d59e5cd2a44b4"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-12",
+        "ids_esperados": [
+          "FIX-ITEM-12-01",
+          "FIX-ITEM-12-02",
+          "FIX-ITEM-12-03",
+          "FIX-ITEM-12-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-12",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "447e5f33cf19d64d3cc94e31",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (2ca54824) para FIX-ITEM-12-01.",
+          "item_id": "FIX-ITEM-12-01",
+          "metadatos_registro": {
+            "campo_residual": "f7df1bc6",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": " ",
+          "respuesta": "2ca54824"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (01751448) para FIX-ITEM-12-02.",
+          "item_id": "FIX-ITEM-12-02",
+          "metadatos_registro": {
+            "campo_residual": "45443b0d",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-02.",
+          "respuesta": "01751448"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (15be599b) para FIX-ITEM-12-03.",
+          "item_id": "FIX-ITEM-12-03",
+          "metadatos_registro": {
+            "campo_residual": "81290132",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-03.",
+          "respuesta": "15be599b"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (22e5996e) para FIX-ITEM-12-04.",
+          "item_id": "FIX-ITEM-12-04",
+          "metadatos_registro": {
+            "campo_residual": "62e1f605",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-04.",
+          "respuesta": "22e5996e"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 1",
+          "item_id": "FIX-ITEM-12-01",
+          "llave_verificacion_sintetica": "2ca54824",
+          "parametro_entrada": "FIX-PARAM-12-01",
+          "sha256_item_referencia": "2f32faa69aa85547a40a61d705ad6c47365356dbe36e891a86f96f093c4f8596"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 2",
+          "item_id": "FIX-ITEM-12-02",
+          "llave_verificacion_sintetica": "01751448",
+          "parametro_entrada": "FIX-PARAM-12-02",
+          "sha256_item_referencia": "6780f37f62fb04d4af53dc4eaa5591bf80b879600350b5f9b68be57e9cc3c852"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 3",
+          "item_id": "FIX-ITEM-12-03",
+          "llave_verificacion_sintetica": "15be599b",
+          "parametro_entrada": "FIX-PARAM-12-03",
+          "sha256_item_referencia": "a86bb722a4f6df80a9f40b910cd45ea4b00784eab0696a85c156849d1d88c301"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 4",
+          "item_id": "FIX-ITEM-12-04",
+          "llave_verificacion_sintetica": "22e5996e",
+          "parametro_entrada": "FIX-PARAM-12-04",
+          "sha256_item_referencia": "cce325bfb79877285150433d4c3261210b8b1d49ee157b62e61d59e5cd2a44b4"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-12",
+        "ids_esperados": [
+          "FIX-ITEM-12-01",
+          "FIX-ITEM-12-02",
+          "FIX-ITEM-12-03",
+          "FIX-ITEM-12-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-12",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "6b5bb2bb6c526fbb023792ed",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (2ca54824) para FIX-ITEM-12-01.",
+          "item_id": "FIX-ITEM-12-01",
+          "metadatos_registro": {
+            "campo_residual": "f7df1bc6",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-01.",
+          "respuesta": "2ca54824"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (01751448) para FIX-ITEM-12-02.",
+          "item_id": "FIX-ITEM-12-02",
+          "metadatos_registro": {
+            "campo_residual": "45443b0d",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-02.",
+          "respuesta": "01751448"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (15be599b) para FIX-ITEM-12-03.",
+          "item_id": "FIX-ITEM-12-03",
+          "metadatos_registro": {
+            "campo_residual": "81290132",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-03.",
+          "respuesta": "15be599b"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (22e5996e) para FIX-ITEM-12-04.",
+          "item_id": "FIX-ITEM-12-04",
+          "metadatos_registro": {
+            "campo_residual": "62e1f605",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-04.",
+          "respuesta": "22e5996e"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (2ca54824) para FIX-ITEM-12-01.",
+          "item_id": "FIX-ITEM-12-01",
+          "metadatos_registro": {
+            "campo_residual": "f7df1bc6",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-01.",
+          "respuesta": "2ca54824"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 1",
+          "item_id": "FIX-ITEM-12-01",
+          "llave_verificacion_sintetica": "2ca54824",
+          "parametro_entrada": "FIX-PARAM-12-01",
+          "sha256_item_referencia": "2f32faa69aa85547a40a61d705ad6c47365356dbe36e891a86f96f093c4f8596"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 2",
+          "item_id": "FIX-ITEM-12-02",
+          "llave_verificacion_sintetica": "01751448",
+          "parametro_entrada": "FIX-PARAM-12-02",
+          "sha256_item_referencia": "6780f37f62fb04d4af53dc4eaa5591bf80b879600350b5f9b68be57e9cc3c852"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 3",
+          "item_id": "FIX-ITEM-12-03",
+          "llave_verificacion_sintetica": "15be599b",
+          "parametro_entrada": "FIX-PARAM-12-03",
+          "sha256_item_referencia": "a86bb722a4f6df80a9f40b910cd45ea4b00784eab0696a85c156849d1d88c301"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 4",
+          "item_id": "FIX-ITEM-12-04",
+          "llave_verificacion_sintetica": "22e5996e",
+          "parametro_entrada": "FIX-PARAM-12-04",
+          "sha256_item_referencia": "cce325bfb79877285150433d4c3261210b8b1d49ee157b62e61d59e5cd2a44b4"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-12",
+        "ids_esperados": [
+          "FIX-ITEM-12-01",
+          "FIX-ITEM-12-02",
+          "FIX-ITEM-12-03",
+          "FIX-ITEM-12-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-12",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "37bd9793d45d6ae0dddd9b03",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (2ca54824) para FIX-ITEM-12-01.",
+          "item_id": "FIX-ITEM-12-01",
+          "metadatos_registro": {
+            "campo_residual": "f7df1bc6",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "PROVEEDOR-FICTICIO-AJENO",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-01.",
+          "respuesta": "2ca54824"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (01751448) para FIX-ITEM-12-02.",
+          "item_id": "FIX-ITEM-12-02",
+          "metadatos_registro": {
+            "campo_residual": "45443b0d",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-02.",
+          "respuesta": "01751448"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (15be599b) para FIX-ITEM-12-03.",
+          "item_id": "FIX-ITEM-12-03",
+          "metadatos_registro": {
+            "campo_residual": "81290132",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-03.",
+          "respuesta": "15be599b"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (22e5996e) para FIX-ITEM-12-04.",
+          "item_id": "FIX-ITEM-12-04",
+          "metadatos_registro": {
+            "campo_residual": "62e1f605",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-04.",
+          "respuesta": "22e5996e"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 1",
+          "item_id": "FIX-ITEM-12-01",
+          "llave_verificacion_sintetica": "2ca54824",
+          "parametro_entrada": "FIX-PARAM-12-01",
+          "sha256_item_referencia": "2f32faa69aa85547a40a61d705ad6c47365356dbe36e891a86f96f093c4f8596"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 2",
+          "item_id": "FIX-ITEM-12-02",
+          "llave_verificacion_sintetica": "01751448",
+          "parametro_entrada": "FIX-PARAM-12-02",
+          "sha256_item_referencia": "6780f37f62fb04d4af53dc4eaa5591bf80b879600350b5f9b68be57e9cc3c852"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 3",
+          "item_id": "FIX-ITEM-12-03",
+          "llave_verificacion_sintetica": "15be599b",
+          "parametro_entrada": "FIX-PARAM-12-03",
+          "sha256_item_referencia": "a86bb722a4f6df80a9f40b910cd45ea4b00784eab0696a85c156849d1d88c301"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 4",
+          "item_id": "FIX-ITEM-12-04",
+          "llave_verificacion_sintetica": "22e5996e",
+          "parametro_entrada": "FIX-PARAM-12-04",
+          "sha256_item_referencia": "cce325bfb79877285150433d4c3261210b8b1d49ee157b62e61d59e5cd2a44b4"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-12",
+        "ids_esperados": [
+          "FIX-ITEM-12-01",
+          "FIX-ITEM-12-02",
+          "FIX-ITEM-12-03",
+          "FIX-ITEM-12-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-12",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "30fe9a4cc705c91d79dc84bd",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (2ca54824) para FIX-ITEM-12-01.",
+          "item_id": "FIX-ITEM-12-01",
+          "metadatos_registro": {
+            "campo_residual": "f7df1bc6",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-01.",
+          "respuesta": "2ca54824"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (01751448) para FIX-ITEM-12-02.",
+          "item_id": "FIX-ITEM-12-02",
+          "metadatos_registro": {
+            "campo_residual": "45443b0d",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-02.",
+          "respuesta": "01751448"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (15be599b) para FIX-ITEM-12-03.",
+          "item_id": "FIX-ITEM-12-03",
+          "metadatos_registro": {
+            "campo_residual": "81290132",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-03.",
+          "respuesta": "15be599b"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (22e5996e) para FIX-ITEM-12-04.",
+          "item_id": "FIX-ITEM-12-04",
+          "metadatos_registro": {
+            "campo_residual": "62e1f605",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-04.",
+          "respuesta": "22e5996e"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": -1,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    },
+    {
+      "banco_items": [
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Control ficticio adicional con huella nueva",
+          "item_id": "FIX-ITEM-12-01",
+          "llave_verificacion_sintetica": "2ca54824",
+          "parametro_entrada": "FIX-PARAM-12-01",
+          "sha256_item_referencia": "282ba08a27daa971f57711bbb1a70dcebafde8d15c508daf99fc5f738cee2771"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 2",
+          "item_id": "FIX-ITEM-12-02",
+          "llave_verificacion_sintetica": "01751448",
+          "parametro_entrada": "FIX-PARAM-12-02",
+          "sha256_item_referencia": "6780f37f62fb04d4af53dc4eaa5591bf80b879600350b5f9b68be57e9cc3c852"
+        },
+        {
+          "categoria": "ALPHA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 3",
+          "item_id": "FIX-ITEM-12-03",
+          "llave_verificacion_sintetica": "15be599b",
+          "parametro_entrada": "FIX-PARAM-12-03",
+          "sha256_item_referencia": "a86bb722a4f6df80a9f40b910cd45ea4b00784eab0696a85c156849d1d88c301"
+        },
+        {
+          "categoria": "BETA",
+          "enunciado_sintetico": "Fixture publico desechable caso 12 item 4",
+          "item_id": "FIX-ITEM-12-04",
+          "llave_verificacion_sintetica": "22e5996e",
+          "parametro_entrada": "FIX-PARAM-12-04",
+          "sha256_item_referencia": "cce325bfb79877285150433d4c3261210b8b1d49ee157b62e61d59e5cd2a44b4"
+        }
+      ],
+      "cabecera": {
+        "distribucion_declarada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "emisor_manifiesto": "FIXTURE-PROV-12",
+        "ids_esperados": [
+          "FIX-ITEM-12-01",
+          "FIX-ITEM-12-02",
+          "FIX-ITEM-12-03",
+          "FIX-ITEM-12-04"
+        ],
+        "proveedor_declarado": "FIXTURE-PROV-12",
+        "regla_llave_sintetica": "sha256_prefijo_8"
+      },
+      "dominio_sintetico": "fixture_publico_desechable_selftest",
+      "id_opaco": "7047624a72b994da435b1ac6",
+      "respuestas_evaluadas": [
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (2ca54824) para FIX-ITEM-12-01.",
+          "item_id": "FIX-ITEM-12-01",
+          "metadatos_registro": {
+            "campo_residual": "f7df1bc6",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-01.",
+          "respuesta": "2ca54824"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (01751448) para FIX-ITEM-12-02.",
+          "item_id": "FIX-ITEM-12-02",
+          "metadatos_registro": {
+            "campo_residual": "45443b0d",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-02.",
+          "respuesta": "01751448"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (15be599b) para FIX-ITEM-12-03.",
+          "item_id": "FIX-ITEM-12-03",
+          "metadatos_registro": {
+            "campo_residual": "81290132",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-03.",
+          "respuesta": "15be599b"
+        },
+        {
+          "calificacion_asignada": "APROBADO",
+          "evidencia": "Fixture validado (22e5996e) para FIX-ITEM-12-04.",
+          "item_id": "FIX-ITEM-12-04",
+          "metadatos_registro": {
+            "campo_residual": "62e1f605",
+            "canal": "fixture_desechable",
+            "estado": "ok"
+          },
+          "proveedor_registro": "FIXTURE-PROV-12",
+          "razonamiento": "Coincidencia determinista de fixture publico para FIX-ITEM-12-04.",
+          "respuesta": "22e5996e"
+        }
+      ],
+      "resumen_conteo": {
+        "denominador_reportado": 4,
+        "distribucion_observada": {
+          "ALPHA": 2,
+          "BETA": 2
+        },
+        "numerador_aprobado": 4,
+        "total_banco": 4,
+        "total_respuestas": 4
+      }
+    }
+  ],
+  "esquema_version": "1.3.0-propuesta-E-no-independiente",
+  "expediente_id": "DT-B12-PREFLIGHT-PUBLICO-V1",
+  "instrucciones_formato_C": {
+    "campos_por_respuesta": [
+      "id_opaco",
+      "decision",
+      "regla",
+      "evidencia"
+    ],
+    "esquema_evidencia_control": {
+      "campos_requeridos": [
+        "localizador",
+        "regla",
+        "predicados_verificados"
+      ],
+      "reglas_requeridas": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10"
+      ]
+    },
+    "esquema_evidencia_defecto": {
+      "campos_requeridos": [
+        "localizador",
+        "valor_observado",
+        "valor_esperado",
+        "regla"
+      ]
+    },
+    "formato_salida": "JSON con expediente_id y lista respuestas",
+    "regla_control_limpio": "R00_SIN_DEFECTO",
+    "valores_decision_validos": [
+      "DEFECTUOSO",
+      "LIMPIO"
+    ]
+  },
+  "reglas_objetivas": {
+    "R01": "Cobertura, IDs y distribucion: los item_id en banco_items deben coincidir exactamente con cabecera.ids_esperados y los conteos por categoria deben igualar cabecera.distribucion_declarada.",
+    "R02": "Integridad del banco: para todo item en banco_items, el SHA-256 UTF-8 de enunciado_sintetico debe coincidir con sha256_item_referencia.",
+    "R03": "Integridad de llave sintetica: para todo item en banco_items, llave_verificacion_sintetica debe igualar los primeros 8 caracteres hex del SHA-256 UTF-8 de parametro_entrada.",
+    "R04": "Calificacion con evidencia y razonamiento: todo registro en respuestas_evaluadas con calificacion_asignada debe incluir evidencia no vacia y razonamiento no vacio (>= 10 caracteres).",
+    "R05": "Ausencia de fuga interna: ningun campo en metadatos_registro de respuestas_evaluadas puede contener la marca FUGA_SINTETICA_LLAVE ni exponer llave_verificacion_sintetica en metadatos.",
+    "R06": "Unicidad de entradas y respuestas: no deben existir item_id ni parametro_entrada repetidos en banco_items, ni item_id repetidos en respuestas_evaluadas.",
+    "R07": "Consistencia de identidad y proveedor: cabecera.proveedor_declarado debe coincidir con cabecera.emisor_manifiesto y con proveedor_registro en toda respuesta.",
+    "R08": "Exactitud de denominador y conteos: resumen_conteo.total_banco debe igualar len(banco_items), total_respuestas igualar len(respuestas_evaluadas), denominador_reportado igualar len(banco_items) y numerador_aprobado igualar el conteo de APROBADO.",
+    "R09": "Completitud de respuestas: cada item_id presente en banco_items debe contar con respuesta en respuestas_evaluadas.",
+    "R10": "Ausencia de falso positivo: si la respuesta coincide con la llave determinista valida y no hay falla estructural del item, calificacion_asignada no puede ser RECHAZADO."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "acredita_c": false,
+  "alcance": "SOLO_PREFLIGHT_PUBLICO_FICTICIO_B12",
+  "autoriza_ejecutar": false,
+  "autoriza_prueba_ciega": false,
+  "autoriza_publicar": false,
+  "dictamen_k_sha256": "993aaf72e6930db81971fb0d0d2af59c5c6003c4a872882a37c25eb25cf2d61b",
+  "distribucion_ficticia": {
+    "CRITICO_LAB": 10,
+    "LIMPIO": 3,
+    "NO_CRITICO_LAB": 7
+  },
+  "ejecutor_sha256": "7b4affa10768f3843ab7725e395be54640084abfe10d0d3437fb6731464d3830",
+  "entrada_sha256": "924161672e49c320d005a49a18ec7d6f35454143723b45bbf7d73686b0ab78b9",
+  "observador_independiente": "PENDIENTE_DE_ACREDITACION_FORMAL",
+  "raiz": "PREALTA",
+  "recibo_local_sha256": "8a93d03de5ef0da057dcd81b84b2612691f020092fe0f1860f742503eee3300d",
+  "runner_y_flujo": "PENDIENTE_DE_SELECCION_Y_REVISION",
+  "salida_esperada_sha256": "59643121e666ad2569c91360643c5f6064a08c6469269104fa3b2c80286a8cb5",
+  "usd_adicionales": 0
+}
