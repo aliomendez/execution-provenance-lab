@@ -63,7 +63,7 @@ def exchange(parts, method, *, headers, status, payload=None, context=None, cert
                 try:
                     connection.connect()
                     break
-                except (ConnectionRefusedError, TimeoutError):
+                except (ConnectionRefusedError, ConnectionResetError, TimeoutError):
                     connection.close()
                     remaining = deadline - monotonic()
                     if remaining <= 0:
@@ -131,6 +131,7 @@ def main(argv=None):
     parser.add_argument("--certificado-receptor", type=Path)
     parser.add_argument("--ensayo-transporte-publico", action="store_true")
     args = parser.parse_args(argv)
+    stage = "CONFIGURACION"
     try:
         environment = os.environ
         identity = {"commit": environment.get("GITHUB_SHA", ""), "run_id": environment.get("GITHUB_RUN_ID", "")}
@@ -155,11 +156,15 @@ def main(argv=None):
             with path.open("rb") as source:
                 archive = source.read(MAX_ZIP + 1)
         require(0 < len(archive) <= MAX_ZIP, "TAMANO_DE_ENTREGA_DISCORDANTE")
-        report = send(args.endpoint, archive, oidc_token(environment, args.audience), identity["run_id"],
+        stage = "OIDC"
+        token = oidc_token(environment, args.audience)
+        stage = "HTTPS_O_ACUSE"
+        report = send(args.endpoint, archive, token, identity["run_id"],
                       context=context, certificate_sha256=args.certificate_sha256,
                       wait_for_receiver=RECEIVER_WAIT_SECONDS)
     except (OSError, ValueError, KeyError, HTTPException, KeyboardInterrupt):
-        parser.exit(1, "ENTREGA_PRIVADA_DETENIDA\n")
+        detail = f" ETAPA={stage}" if args.ensayo_transporte_publico else ""
+        parser.exit(1, f"ENTREGA_PRIVADA_DETENIDA{detail}\n")
     print(canonical(report).decode("ascii"), end="")
 
 
