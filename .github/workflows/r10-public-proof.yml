@@ -1,4 +1,4 @@
-# Candidato local con diagnósticos para .github/workflows/r10-public-proof.yml.
+# Candidato local con comprobación dual de red para .github/workflows/r10-public-proof.yml.
 name: R10 public proof
 on:
   workflow_dispatch:
@@ -35,21 +35,29 @@ jobs:
             /usr/bin/setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs \
             /usr/bin/env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /bin/bash --noprofile --norc -euc '
               check_network() {
-                test "$(wc -l < /proc/net/dev)" = 3 &&
-                  grep -q "^[[:space:]]*lo:" /proc/net/dev &&
-                  test "$(wc -l < /proc/net/route)" = 1
+                local links routes
+                links=$(/usr/sbin/ip -o link show) || return 51
+                [[ "$links" =~ ^[0-9]+:\ lo:\ [^[:cntrl:]]+$ ]] || return 52
+                routes=$(/usr/sbin/ip -o -4 route show table all) || return 53
+                test -z "$routes" || return 54
+                routes=$(/usr/sbin/ip -o -6 route show table all) || return 55
+                test -z "$routes" || return 56
               }
               test "$(id -u)" != 0 || exit 41
-              check_network || exit 42
+              check_network || exit "$?"
               /usr/bin/python3 -I -B "$1" || exit 43
-              check_network || exit 44
+              check_network || exit "$(($? + 10))"
             ' bash "$work/sample.py" >"$work/stdout.json" 2>"$work/stderr.txt" || isolated_status=$?
           case "$isolated_status" in
             0) ;;
             41) echo "R10_UID_NOT_ISOLATED" >&2 ;;
-            42) echo "R10_NETWORK_PRECHECK_FAILED" >&2 ;;
             43) echo "R10_SAMPLE_FAILED" >&2 ;;
-            44) echo "R10_NETWORK_POSTCHECK_FAILED" >&2 ;;
+            51|61) echo "R10_LINK_QUERY_FAILED (exit $isolated_status)" >&2 ;;
+            52|62) echo "R10_NON_LOOPBACK_OR_INVALID_LINKS (exit $isolated_status)" >&2 ;;
+            53|63) echo "R10_IPV4_QUERY_FAILED (exit $isolated_status)" >&2 ;;
+            54|64) echo "R10_IPV4_ROUTES_PRESENT (exit $isolated_status)" >&2 ;;
+            55|65) echo "R10_IPV6_QUERY_FAILED (exit $isolated_status)" >&2 ;;
+            56|66) echo "R10_IPV6_ROUTES_PRESENT (exit $isolated_status)" >&2 ;;
             *) echo "R10_NAMESPACE_START_FAILED (exit $isolated_status)" >&2 ;;
           esac
           test "$isolated_status" = 0 || exit "$isolated_status"
