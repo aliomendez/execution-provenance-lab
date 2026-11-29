@@ -1,0 +1,55 @@
+# Candidate for .github/workflows/c-b12-public-transport.yml
+name: C B12 public HTTPS OIDC transport
+on:
+  workflow_dispatch:
+    inputs:
+      certificate_base64:
+        description: Reviewed public Contabo certificate in Base64
+        type: string
+        required: true
+      certificate_sha256:
+        description: Reviewed SHA-256 of the public certificate in DER
+        type: string
+        required: true
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  public-transport:
+    if: github.repository == 'aliomendez/execution-provenance-lab' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Fetch the exact execution commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Send the fixed public transport fixture
+        shell: bash
+        env:
+          CERT_B64: ${{ inputs.certificate_base64 }}
+          CERT_SHA256: ${{ inputs.certificate_sha256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sha256sum -c <<'PINS'
+          385eb25d39b46ff382ac2d1ab80ae18b9679e22ae62e0d964dc6bb0fe328dfae  pre-f00/c04/acreditacion_c_b12_candidata.py
+          5ee65e376f5cd2d9646ba52a7764ea0598436b8ec105d40d290e2b8d2ce4fee8  pre-f00/c04/cotejar_atestacion_runner_r10.py
+          c4663bf0b9a1af81181e8af12bb9fc8f9ed3bcf731e6b43fef4b1a9046fa093a  pre-f00/c04/cotejar_procedencia_acreditacion_c_b12.py
+          692bc59e5000dcecf4de723698ac0a9496211ff599ca55cee2d15a3ebfc31c29  pre-f00/c04/enviar_entrega_privada_c_b12.py
+          b12b2f8ce264cd18b9a562c4570365f333f57fdb89284c8b15d38a8d632d2013  pre-f00/c04/ensamblar_b12_candidato.py
+          PINS
+          [[ "$CERT_SHA256" =~ ^[a-f0-9]{64}$ && ${#CERT_B64} -le 22000 ]]
+          certificate="$(mktemp)"
+          trap 'rm -f -- "$certificate"' EXIT
+          printf '%s' "$CERT_B64" | base64 -d > "$certificate"
+          python3 -I -S -B -c '
+          import sys
+          sys.path.insert(0, "pre-f00/c04")
+          from enviar_entrega_privada_c_b12 import main
+          main()
+          ' 'https://vmi3784093.contaboserver.net:19424/c-b12/entrega' \
+            "urn:dt:c-b12:contabo:preflight:$GITHUB_RUN_ID" "$CERT_SHA256" \
+            --certificado-receptor "$certificate" --ensayo-transporte-publico
