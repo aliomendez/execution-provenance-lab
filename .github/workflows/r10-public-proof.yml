@@ -1,0 +1,85 @@
+# Candidato local para .github/workflows/r10-public-proof.yml.
+name: R10 public proof
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  r10:
+    if: github.repository == 'aliomendez/execution-provenance-lab' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the execution commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Run the pinned public sample in a separate network namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          sample=027d98ba756f3e25cdd41623d664941412bed97da431e129b318665b49150aa6
+          expected=5ca5e631acfc3576e3126e93f983028d07a569acebc88791336f1f96ab781574
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          printf '%s  %s\n' "$sample" B12-R10-BYTES-REVISION-PARA-K.txt | sha256sum -c
+          work=$(mktemp -d)
+          trap 'rm -f -- "$work/sample.py" "$work/stdout.json" "$work/stderr.txt"; rmdir -- "$work"' EXIT
+          chmod 755 "$work"
+          install -m 444 B12-R10-BYTES-REVISION-PARA-K.txt "$work/sample.py"
+          sudo unshare --net --pid --fork --mount-proc \
+            /usr/bin/setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs \
+            /usr/bin/env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /bin/bash --noprofile --norc -euc '
+              test "$(id -u)" != 0
+              test "$(wc -l < /proc/net/dev)" = 3
+              grep -q "^[[:space:]]*lo:" /proc/net/dev
+              test "$(wc -l < /proc/net/route)" = 1
+              /usr/bin/python3 -I -B "$1"
+              test "$(wc -l < /proc/net/dev)" = 3
+              grep -q "^[[:space:]]*lo:" /proc/net/dev
+              test "$(wc -l < /proc/net/route)" = 1
+            ' bash "$work/sample.py" >"$work/stdout.json" 2>"$work/stderr.txt"
+          test ! -s "$work/stderr.txt"
+          python3 -I - "$work/stdout.json" "$sample" "$expected" <<'PY'
+          from base64 import b64encode
+          from hashlib import sha256
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          path, sample, expected = sys.argv[1:]
+          raw = Path(path).read_bytes()
+          result = json.loads(raw)
+          normalized = json.dumps(result, sort_keys=True, separators=(",", ":")).encode()
+          if sha256(normalized).hexdigest() != expected:
+              raise SystemExit("R10_RESULT_MISMATCH")
+          receipt = {
+              "type": "R10-public-proof", "input_sha256": sample,
+              "stdout_base64": b64encode(raw).decode("ascii"),
+              "stdout_sha256": sha256(raw).hexdigest(), "stderr_empty": True,
+              "exit_code": 0, "network_check": "loopback-only/no-route before and after",
+              "repo": os.environ["GITHUB_REPOSITORY"], "commit": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": 1,
+              "runner": os.environ["RUNNER_ENVIRONMENT"], "authorizes_campaign": False,
+          }
+          Path("R10-receipt.json").write_text(json.dumps(receipt, sort_keys=True) + "\n", encoding="utf-8")
+          PY
+      - name: Attest exact receipt bytes
+        id: attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: R10-receipt.json
+          push-to-registry: false
+          create-storage-record: false
+      - name: Export public evidence
+        env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          printf 'RECEIPT_BASE64='
+          base64 -w0 R10-receipt.json
+          printf '\nBUNDLE_BASE64='
+          base64 -w0 "$BUNDLE"
+          printf '\n'
