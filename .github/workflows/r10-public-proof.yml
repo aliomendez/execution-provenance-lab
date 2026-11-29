@@ -1,4 +1,4 @@
-# Candidato local para .github/workflows/r10-public-proof.yml.
+# Candidato local con diagnósticos para .github/workflows/r10-public-proof.yml.
 name: R10 public proof
 on:
   workflow_dispatch:
@@ -30,19 +30,33 @@ jobs:
           trap 'rm -f -- "$work/sample.py" "$work/stdout.json" "$work/stderr.txt"; rmdir -- "$work"' EXIT
           chmod 755 "$work"
           install -m 444 B12-R10-BYTES-REVISION-PARA-K.txt "$work/sample.py"
-          sudo unshare --net --pid --fork --mount-proc \
+          isolated_status=0
+          sudo -n unshare --net --pid --fork --mount-proc \
             /usr/bin/setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs \
             /usr/bin/env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /bin/bash --noprofile --norc -euc '
-              test "$(id -u)" != 0
-              test "$(wc -l < /proc/net/dev)" = 3
-              grep -q "^[[:space:]]*lo:" /proc/net/dev
-              test "$(wc -l < /proc/net/route)" = 1
-              /usr/bin/python3 -I -B "$1"
-              test "$(wc -l < /proc/net/dev)" = 3
-              grep -q "^[[:space:]]*lo:" /proc/net/dev
-              test "$(wc -l < /proc/net/route)" = 1
-            ' bash "$work/sample.py" >"$work/stdout.json" 2>"$work/stderr.txt"
-          test ! -s "$work/stderr.txt"
+              check_network() {
+                test "$(wc -l < /proc/net/dev)" = 3 &&
+                  grep -q "^[[:space:]]*lo:" /proc/net/dev &&
+                  test "$(wc -l < /proc/net/route)" = 1
+              }
+              test "$(id -u)" != 0 || exit 41
+              check_network || exit 42
+              /usr/bin/python3 -I -B "$1" || exit 43
+              check_network || exit 44
+            ' bash "$work/sample.py" >"$work/stdout.json" 2>"$work/stderr.txt" || isolated_status=$?
+          case "$isolated_status" in
+            0) ;;
+            41) echo "R10_UID_NOT_ISOLATED" >&2 ;;
+            42) echo "R10_NETWORK_PRECHECK_FAILED" >&2 ;;
+            43) echo "R10_SAMPLE_FAILED" >&2 ;;
+            44) echo "R10_NETWORK_POSTCHECK_FAILED" >&2 ;;
+            *) echo "R10_NAMESPACE_START_FAILED (exit $isolated_status)" >&2 ;;
+          esac
+          test "$isolated_status" = 0 || exit "$isolated_status"
+          if test -s "$work/stderr.txt"; then
+            echo "R10_STDERR_NOT_EMPTY" >&2
+            exit 45
+          fi
           python3 -I - "$work/stdout.json" "$sample" "$expected" <<'PY'
           from base64 import b64encode
           from hashlib import sha256
