@@ -1,0 +1,12 @@
+{
+  "aislador_sha256": "e5b79c6154a58ac39e2c50756e51bf007e5c629158a6698b16f2f5406885b14b",
+  "autoriza_campana": false,
+  "candidato_sha256": "7b4affa10768f3843ab7725e395be54640084abfe10d0d3437fb6731464d3830",
+  "clave_recepcion_sha256": "8919b5dc46324aceb01e4d4bc84236503780c62282a100123246b71ed4704f60",
+  "instrumento_k_sha256": "a76bfd76d042747a438f2b75863372d03044771691ef5b4e242910aba2a36164",
+  "predicados_sha256": "d675a56d78379026e7d245279766b85ece9ab3f8044f9f207af3cdf32a76f793",
+  "raiz": "PREALTA",
+  "tipo": "DT-C-B12-FORMAL-POLITICA-v1",
+  "unico_intento": true,
+  "usd_adicionales": 0
+}

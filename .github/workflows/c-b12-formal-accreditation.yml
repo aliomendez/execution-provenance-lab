@@ -1,0 +1,173 @@
+# Local candidate for .github/workflows/c-b12-formal-accreditation.yml.
+name: C B12 formal accreditation
+on:
+  workflow_dispatch:
+    inputs:
+      certificate_base64:
+        description: Reviewed public temporary Contabo certificate in Base64
+        type: string
+        required: true
+      certificate_sha256:
+        description: Independently verified SHA-256 of the temporary certificate in DER
+        type: string
+        required: true
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  c-b12-formal:
+    if: github.repository == 'aliomendez/execution-provenance-lab' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      C_B12_POLICY_SHA256: '5ef267e1e35014c18aa2c3e43d79ec84e97a973df73ede2af109284a1164c9a3'
+      C_B12_FILES_SHA256: '74f56d229efe571933b611012809c6459168d6b83b86b5f2241041caa60c5bfc'
+      C_B12_REQUIREMENTS_SHA256: '2de38d8615e2d3008c3a3701b278bdab5936cca6759c76317e356994cab67548'
+    steps:
+      - name: Fetch the execution commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check reviewed files and prepare private workspace
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf '%s  %s\n' "$C_B12_FILES_SHA256" c-b12-formal/SHA256SUMS \
+            "$C_B12_REQUIREMENTS_SHA256" c-b12-formal/requirements.lock \
+            "$C_B12_POLICY_SHA256" c-b12-formal/activos/politica.json | sha256sum --strict -c --status
+          sha256sum --strict -c --status c-b12-formal/SHA256SUMS
+          directory="$RUNNER_TEMP/c-b12-formal-private"
+          mkdir --mode=0700 -- "$directory"
+          install -m 0600 -t "$directory" -- \
+            c-b12-formal/activos/instrumento-k.py c-b12-formal/activos/predicados.json \
+            c-b12-formal/activos/candidato.py c-b12-formal/activos/receptor.x25519 \
+            c-b12-formal/activos/aislar.sh c-b12-formal/activos/nucleo-k.py c-b12-formal/activos/politica.json
+      - name: Load the hash-locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/c-b12-venv"
+          python_bin="$RUNNER_TEMP/c-b12-venv/bin/python"
+          "$python_bin" -m pip --isolated install --disable-pip-version-check --only-binary=:all: \
+            --no-deps --require-hashes --index-url https://pypi.org/simple -r c-b12-formal/requirements.lock
+          "$python_bin" -m pip --isolated check
+          "$python_bin" -c 'import sys; from importlib.metadata import version; from cryptography.hazmat.primitives import hpke; assert sys.version_info[:2] == (3, 12) and version("cryptography") == "50.0.2" and version("sigstore") == "4.5.1"'
+          printf '%s\n' "$RUNNER_TEMP/c-b12-venv/bin" >>"$GITHUB_PATH"
+      - name: Prepare the private K inputs once
+        shell: bash
+        run: python -B pre-f00/c04/preparar_cierre_runner_c_b12.py produce "$RUNNER_TEMP/c-b12-formal-private"
+
+      - name: Commit the exact K inputs
+        shell: bash
+        run: python -B pre-f00/c04/preparar_cierre_runner_c_b12.py commitment "$RUNNER_TEMP/c-b12-formal-private"
+
+      - name: Attest the commitment
+        id: formal_commitment
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/c-b12-formal-private/C-B12-formal-compromiso.json
+          push-to-registry: false
+          create-storage-record: false
+
+      - name: Stage the start after checking the commitment attestation
+        shell: bash
+        env:
+          COMMITMENT_BUNDLE: ${{ steps.formal_commitment.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          umask 077
+          set -o noclobber
+          C_B12_DIR="$RUNNER_TEMP/c-b12-formal-private"
+          cat -- "$COMMITMENT_BUNDLE" >"$C_B12_DIR/C-B12-formal-compromiso.bundle.json"
+          python -B pre-f00/c04/preparar_cierre_runner_c_b12.py start "$C_B12_DIR"
+
+      - name: Attest the start
+        id: formal_start
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/c-b12-formal-private/C-B12-formal-inicio.json
+          push-to-registry: false
+          create-storage-record: false
+
+      - name: Check both attestations and complete the single start
+        shell: bash
+        env:
+          START_BUNDLE: ${{ steps.formal_start.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          umask 077
+          set -o noclobber
+          C_B12_DIR="$RUNNER_TEMP/c-b12-formal-private"
+          cat -- "$START_BUNDLE" >"$C_B12_DIR/C-B12-formal-inicio.bundle.json"
+          python -B pre-f00/c04/preparar_cierre_runner_c_b12.py complete "$C_B12_DIR"
+
+      - name: Stage exact receipt from the durable closure
+        shell: bash
+        run: python -B pre-f00/c04/preparar_cierre_runner_c_b12.py receipt "$RUNNER_TEMP/c-b12-formal-private"
+
+      - name: Attest the exact receipt
+        id: formal_receipt
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/c-b12-formal-private/C-B12-formal-recibo.json
+          push-to-registry: false
+          create-storage-record: false
+
+      - name: Stage the job association
+        shell: bash
+        env:
+          C_B12_CHECK_RUN_ID: ${{ job.check_run_id }}
+          RECEIPT_BUNDLE: ${{ steps.formal_receipt.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          [[ "$GITHUB_RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          C_B12_DIR="$RUNNER_TEMP/c-b12-formal-private"
+          umask 077
+          set -o noclobber
+          curl -q --silent --show-error --fail --proto '=https' --max-time 15 --max-filesize 1048576 \
+            "https://api.github.com/repos/aliomendez/execution-provenance-lab/actions/runs/$GITHUB_RUN_ID/attempts/1/jobs" \
+            >"$C_B12_DIR/jobs-in-progress.json"
+          python -B pre-f00/c04/preparar_cierre_runner_c_b12.py job "$C_B12_DIR" --receipt-bundle "$RECEIPT_BUNDLE"
+
+      - name: Attest the exact job association
+        id: formal_job
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/c-b12-formal-private/C-B12-formal-vinculo-job.json
+          push-to-registry: false
+          create-storage-record: false
+
+      - name: Assemble the verified encrypted closure in the private workspace
+        shell: bash
+        env:
+          C_B12_CHECK_RUN_ID: ${{ job.check_run_id }}
+          RECEIPT_BUNDLE: ${{ steps.formal_receipt.outputs.bundle-path }}
+          JOB_BUNDLE: ${{ steps.formal_job.outputs.bundle-path }}
+        run: |
+          python -B pre-f00/c04/preparar_cierre_runner_c_b12.py delivery "$RUNNER_TEMP/c-b12-formal-private" \
+            --receipt-bundle "$RECEIPT_BUNDLE" --job-bundle "$JOB_BUNDLE"
+      - name: Deliver the sealed closure to the private receiver
+        shell: bash
+        env:
+          C_B12_DELIVERY_ENDPOINT: 'https://vmi3784093.contaboserver.net:19424/c-b12/entrega'
+          C_B12_DELIVERY_AUDIENCE: 'urn:dt:c-b12:contabo:formal'
+          C_B12_DELIVERY_CERTIFICATE_SHA256: '${{ inputs.certificate_sha256 }}'
+          C_B12_DELIVERY_CERTIFICATE_BASE64: '${{ inputs.certificate_base64 }}'
+        run: |
+          set -euo pipefail
+          umask 077
+          options=()
+          if [[ -n "$C_B12_DELIVERY_CERTIFICATE_BASE64" ]]; then
+            certificate="$(mktemp)"
+            trap 'rm -f -- "$certificate"' EXIT
+            printf '%s' "$C_B12_DELIVERY_CERTIFICATE_BASE64" | base64 -d > "$certificate"
+            options+=(--certificado-receptor "$certificate")
+          fi
+          python -B pre-f00/c04/enviar_entrega_privada_c_b12.py "$C_B12_DELIVERY_ENDPOINT" "$C_B12_DELIVERY_AUDIENCE" "$C_B12_DELIVERY_CERTIFICATE_SHA256" "${options[@]}"

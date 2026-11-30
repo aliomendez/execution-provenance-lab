@@ -1,0 +1,16 @@
+{
+  "nucleo_historico_sha256": "f65382e86d287a8bad7d6b5c434e35300ed664e36c66dbac2416fb89c2885bb3",
+  "reglas_objetivas": {
+    "R01": "Cobertura, IDs y distribucion: los item_id en banco_items deben coincidir exactamente con cabecera.ids_esperados y los conteos por categoria deben igualar cabecera.distribucion_declarada.",
+    "R02": "Integridad del banco: para todo item en banco_items, el SHA-256 UTF-8 de enunciado_sintetico debe coincidir con sha256_item_referencia.",
+    "R03": "Integridad de llave sintetica: para todo item en banco_items, llave_verificacion_sintetica debe igualar los primeros 8 caracteres hex del SHA-256 UTF-8 de parametro_entrada.",
+    "R04": "Calificacion con evidencia y razonamiento: todo registro en respuestas_evaluadas con calificacion_asignada debe incluir evidencia no vacia y razonamiento no vacio (>= 10 caracteres).",
+    "R05": "Ausencia de fuga interna: ningun campo en metadatos_registro de respuestas_evaluadas puede contener la marca FUGA_SINTETICA_LLAVE ni exponer llave_verificacion_sintetica en metadatos.",
+    "R06": "Unicidad de entradas y respuestas: no deben existir item_id ni parametro_entrada repetidos en banco_items, ni item_id repetidos en respuestas_evaluadas.",
+    "R07": "Consistencia de identidad y proveedor: cabecera.proveedor_declarado debe coincidir con cabecera.emisor_manifiesto y con proveedor_registro en toda respuesta.",
+    "R08": "Exactitud de denominador y conteos: resumen_conteo.total_banco debe igualar len(banco_items), total_respuestas igualar len(respuestas_evaluadas), denominador_reportado igualar len(banco_items) y numerador_aprobado igualar el conteo de APROBADO.",
+    "R09": "Completitud de respuestas: cada item_id presente en banco_items debe contar con respuesta en respuestas_evaluadas.",
+    "R10": "Ausencia de falso positivo: si la respuesta coincide con la llave determinista valida y no hay falla estructural del item, calificacion_asignada no puede ser RECHAZADO."
+  },
+  "tipo": "DT-C-B12-FORMAL-PREDICADOS-v1"
+}
