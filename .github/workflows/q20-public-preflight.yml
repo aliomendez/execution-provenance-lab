@@ -56,30 +56,48 @@ jobs:
                   output.write_bytes(raw)
                   output.chmod(0o444)
           PY
+          isolated_status=0
           sudo -n unshare --net --pid --fork --mount-proc \
             /usr/bin/setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs \
             /usr/bin/env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /bin/bash --noprofile --norc -euc '
               check_network() {
-                local links routes
-                links=$(/usr/sbin/ip -o link show)
-                [[ "$links" =~ ^[0-9]+:\ lo:\ [^[:cntrl:]]+$ ]]
-                routes=$(/usr/sbin/ip -o -4 route show table all)
-                test -z "$routes"
-                routes=$(/usr/sbin/ip -o -6 route show table all)
-                test -z "$routes"
+                local links routes phase=$1
+                links=$(/usr/sbin/ip -o link show) || exit "$((phase + 1))"
+                [[ "$links" =~ ^[0-9]+:\ lo:\ [^[:cntrl:]]+$ ]] || exit "$((phase + 2))"
+                routes=$(/usr/sbin/ip -o -4 route show table all) || exit "$((phase + 3))"
+                test -z "$routes" || exit "$((phase + 4))"
+                routes=$(/usr/sbin/ip -o -6 route show table all) || exit "$((phase + 5))"
+                test -z "$routes" || exit "$((phase + 6))"
               }
               test "$(id -u)" != 0
               test ! -w "$1"
               cd "$1"
-              check_network
+              check_network 50
               runner=$2
-              /usr/bin/python3 -X utf8 -I -B -c "$runner" "$1" --fuente generador_q20.py --respuestas respuestas-ficticias.json
-              check_network
-              /usr/bin/python3 -X utf8 -I -B -c "$runner" "$1" --fuente generador_q20.py
-              check_network
+              /usr/bin/python3 -X utf8 -I -B -c "$runner" "$1" --fuente generador_q20.py --respuestas respuestas-ficticias.json || exit 43
+              check_network 60
+              /usr/bin/python3 -X utf8 -I -B -c "$runner" "$1" --fuente generador_q20.py || exit 43
+              check_network 70
             ' bash "$work/public" 'import runpy,sys;sys.stdout.reconfigure(newline="\n");sys.path.insert(0,sys.argv.pop(1));sys.argv[0]="cotejar_respuestas_objetivas_q20.py";runpy.run_path(sys.argv[0],run_name="__main__")' \
-            </dev/null >"$work/stdout.jsonl" 2>"$work/stderr.txt"
-          test ! -s "$work/stderr.txt"
+            </dev/null >"$work/stdout.jsonl" 2>"$work/stderr.txt" || isolated_status=$?
+          case "$isolated_status" in
+            0) ;;
+            5[1-6]|6[1-6]|7[1-6])
+              stages=(BEFORE BETWEEN AFTER)
+              reasons=(LINK_QUERY NON_LOOPBACK IPV4_QUERY IPV4_ROUTE IPV6_QUERY IPV6_ROUTE)
+              offset=$((isolated_status - 51))
+              stage_index=$((offset / 10))
+              reason_index=$((offset % 10))
+              printf 'Q20_NET_%s_%s (exit %d)\n' "${stages[stage_index]}" "${reasons[reason_index]}" "$isolated_status" >&2
+              exit "$isolated_status"
+              ;;
+            *) printf 'Q20_ISOLATED_PROCESS_FAILED (exit %d)\n' "$isolated_status" >&2
+               exit "$isolated_status" ;;
+          esac
+          if test -s "$work/stderr.txt"; then
+            echo Q20_ISOLATED_STDERR_NOT_EMPTY >&2
+            exit 45
+          fi
           /usr/bin/python3 -I -B - "$work/stdout.jsonl" "$zip_pin" "$manifest_pin" <<'PY'
           from base64 import b64encode
           from hashlib import sha256
