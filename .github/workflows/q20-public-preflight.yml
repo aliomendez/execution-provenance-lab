@@ -1,0 +1,125 @@
+# Candidato local para .github/workflows/q20-public-preflight.yml.
+name: Q20 public preflight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  preflight:
+    if: github.repository == 'aliomendez/execution-provenance-lab' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout execution commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Reproduce the pinned public sample in a separate network namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          archive=q20-public/P-PRE1-Q20-COTEJO-OBJETIVO-REVISION-PUBLICA.zip
+          zip_pin=5b4aac524c6001de2edc9423e5b10689d44958e2dbbb918c1c1ba093949fb938
+          manifest_pin=b24e7353142b333565c7c27e237bacc4b0d9c9a96772c86ace3551589ba19690
+          printf '%s  %s\n' "$zip_pin" "$archive" | sha256sum -c
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          chmod 755 "$work"
+          mkdir -m 755 "$work/public"
+          /usr/bin/python3 -I -B - "$archive" "$work/public" "$manifest_pin" <<'PY'
+          from hashlib import sha256
+          import json
+          from pathlib import Path
+          import sys
+          from zipfile import ZipFile
+
+          archive_path, target, pin = sys.argv[1:]
+          with ZipFile(archive_path) as archive:
+              manifest = archive.read("MANIFIESTO.json")
+              if sha256(manifest).hexdigest() != pin:
+                  raise SystemExit("Q20_PUBLIC_MANIFEST_MISMATCH")
+              entries = json.loads(manifest)
+              if len(entries) != 10 or sorted(archive.namelist()) != sorted([*entries, "MANIFIESTO.json"]):
+                  raise SystemExit("Q20_PUBLIC_INVENTORY_MISMATCH")
+              for name, expected in entries.items():
+                  if Path(name).name != name or name in ("", ".", ".."):
+                      raise SystemExit("Q20_PUBLIC_ENTRY_NAME_MISMATCH")
+                  raw = archive.read(name)
+                  if expected != {"bytes": len(raw), "sha256": sha256(raw).hexdigest()}:
+                      raise SystemExit("Q20_PUBLIC_ENTRY_MISMATCH")
+                  output = Path(target) / name
+                  output.write_bytes(raw)
+                  output.chmod(0o444)
+          PY
+          sudo -n unshare --net --pid --fork --mount-proc \
+            /usr/bin/setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs \
+            /usr/bin/env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /bin/bash --noprofile --norc -euc '
+              check_network() {
+                local links routes
+                links=$(/usr/sbin/ip -o link show)
+                [[ "$links" =~ ^[0-9]+:\ lo:\ [^[:cntrl:]]+$ ]]
+                routes=$(/usr/sbin/ip -o -4 route show table all)
+                test -z "$routes"
+                routes=$(/usr/sbin/ip -o -6 route show table all)
+                test -z "$routes"
+              }
+              test "$(id -u)" != 0
+              test ! -w "$1"
+              cd "$1"
+              check_network
+              runner=$2
+              /usr/bin/python3 -X utf8 -I -B -c "$runner" "$1" --fuente generador_q20.py --respuestas respuestas-ficticias.json
+              check_network
+              /usr/bin/python3 -X utf8 -I -B -c "$runner" "$1" --fuente generador_q20.py
+              check_network
+            ' bash "$work/public" 'import runpy,sys;sys.stdout.reconfigure(newline="\n");sys.path.insert(0,sys.argv.pop(1));sys.argv[0]="cotejar_respuestas_objetivas_q20.py";runpy.run_path(sys.argv[0],run_name="__main__")' \
+            </dev/null >"$work/stdout.jsonl" 2>"$work/stderr.txt"
+          test ! -s "$work/stderr.txt"
+          /usr/bin/python3 -I -B - "$work/stdout.jsonl" "$zip_pin" "$manifest_pin" <<'PY'
+          from base64 import b64encode
+          from hashlib import sha256
+          import json
+          import os
+          from pathlib import Path
+          import sys
+
+          stdout, package, manifest = sys.argv[1:]
+          outputs = Path(stdout).read_bytes().splitlines(keepends=True)
+          expected = {
+              "muestra": "d534dd62ebea088ea1a925007dc5d60d4aa6ebf90b1d2a8caf8904d674b3f1de",
+              "regresiones": "cdb0f28a1845c149e67374bbd973e0ea9f281d5221e006988d17cb29c56dc75c",
+          }
+          if [sha256(raw).hexdigest() for raw in outputs] != list(expected.values()):
+              raise SystemExit("Q20_PUBLIC_OUTPUT_MISMATCH")
+          receipt = {
+              "type": "Q20-public-preflight", "zip_sha256": package, "manifest_sha256": manifest,
+              "outputs": {name: {"sha256": pin, "stdout_base64": b64encode(raw).decode("ascii")}
+                          for (name, pin), raw in zip(expected.items(), outputs, strict=True)},
+              "network_check": "loopback-only/no-route before, between and after", "stderr_empty": True,
+              "repo": os.environ["GITHUB_REPOSITORY"], "commit": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": 1, "runner": os.environ["RUNNER_ENVIRONMENT"],
+              "authorizes_campaign": False, "accredits_c": False, "qualifies_vd": False, "root": "PREALTA",
+          }
+          Path("Q20-preflight-receipt.json").write_text(json.dumps(receipt, sort_keys=True) + "\n", encoding="utf-8")
+          PY
+      - name: Attest exact receipt bytes
+        id: attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: Q20-preflight-receipt.json
+          push-to-registry: false
+          create-storage-record: false
+      - name: Export public receipt and bundle
+        env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          printf 'RECEIPT_BASE64='
+          base64 -w0 Q20-preflight-receipt.json
+          printf '\nBUNDLE_BASE64='
+          base64 -w0 "$BUNDLE"
+          printf '\n'
